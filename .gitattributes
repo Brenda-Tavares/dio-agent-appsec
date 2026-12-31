@@ -1,0 +1,2 @@
+# GitHub Linguist: count the lab Python files as code, not documentation
+examples/vulnerable-app/*.py linguist-language=Python linguist-documentation=false linguist-detectable=true
