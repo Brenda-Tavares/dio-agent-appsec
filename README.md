@@ -200,7 +200,8 @@ This prevents unsafe, generic command recommendations outside context.
 - Test the same skill against other scenarios (misconfiguration, secrets exposure, insecure API auth).
 - Integrate the analysis format into a DevSecOps review flow (PR checklist/CI gate).
 
-## 10. Credits
+## 10. Credits and origin
 
-- Base agent: DIO Agent (DIO learning mentor structure and skills).
-- Specialization implemented as part of a DIO learning activity on agent evolution for AppSec.
+This project started as a clone/fork of the DIO Agent repository proposed for the activity: [digitalinnovationone/dio-agent](https://github.com/digitalinnovationone/dio-agent).
+
+The GitHub contributor list and commit history therefore include the authors of the base repository, who did not take part in the specialization described here. The `vulnerability-analysis` skill, the security knowledge base, the lab example, the persona/AGENTS updates and the documentation of this version were authored as part of this learning activity.

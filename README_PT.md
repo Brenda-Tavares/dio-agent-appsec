@@ -200,7 +200,8 @@ Isso evita recomendações genéricas e inseguras fora de contexto.
 - Testar a mesma skill em outros cenários (misconfiguration, exposição de segredos, autenticação insegura de API).
 - Integrar o formato de análise em um fluxo DevSecOps (checklist de PR/gate de CI).
 
-## 10. Créditos
+## 10. Créditos e origem
 
-- Agente base: DIO Agent (estrutura e skills de mentoria de aprendizado da DIO).
-- Especialização implementada como parte de atividade da DIO sobre evolução de agentes para AppSec.
+Este projeto partiu do clone/fork do repositório do DIO Agent proposto para a atividade: [digitalinnovationone/dio-agent](https://github.com/digitalinnovationone/dio-agent).
+
+Por isso, a lista de contribuidores e o histórico de commits do GitHub incluem as pessoas autoras do repositório base, que não participaram da especialização descrita aqui. A skill `vulnerability-analysis`, a base de conhecimento de segurança, o exemplo de laboratório, os ajustes de persona/AGENTS e a documentação desta versão foram elaborados como parte desta atividade de aprendizado.

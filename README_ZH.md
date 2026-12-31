@@ -200,7 +200,8 @@ PY_COMPILE_OK
 - 在更多场景中测试同一技能（错误配置、密钥泄露、不安全的 API 认证）。
 - 将该分析格式接入 DevSecOps 流程（PR 检查清单/CI 门禁）。
 
-## 10. 致谢
+## 10. 致谢与来源
 
-- 基础代理：DIO Agent（DIO 学习导师结构与技能）。
-- 本专项能力作为 DIO 关于 AppSec 代理演进学习活动的一部分实现。
+本项目基于本次活动提供的 DIO Agent 仓库克隆/派生而来：[digitalinnovationone/dio-agent](https://github.com/digitalinnovationone/dio-agent)。
+
+因此，GitHub 上的贡献者列表与提交历史包含基础仓库的作者，他们并未参与此处所述的专项演进。本派生版本中的 `vulnerability-analysis` 技能、安全知识库、实验室示例、persona/AGENTS 调整以及文档均为本次学习活动所完成。
