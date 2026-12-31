@@ -10,3 +10,22 @@ Thumbs.db
 # Logs e temporários
 *.log
 .tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Segredos e ambiente local
+.env
+.env.*
+!.env.example
+
+# Banco local do laboratório
+*.db
+*.sqlite
+*.sqlite3

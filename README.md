@@ -1,142 +1,206 @@
-# 🤖 DIO Agent
+# DIO Agent — AppSec Vulnerability Analysis Specialization
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+> An evolution of the DIO Agent that performs defensive security analysis with context, risk assessment, and guided remediation.
+> **English** · [Português](README_PT.md) · [中文](README_ZH.md)
 
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
+**Base project:** DIO Agent (DIO learning mentor) · **Focus:** AppSec / DevSecOps / AI-assisted secure development · **Last update:** 2026-12-31
 
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
-
----
-
-## ✨ Três palavras para começar
-
-- 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
-- 🖥️ **Harness:** é o programa onde o agente roda. O agente é o mentor, e o harness é a sala onde vocês se encontram. O mesmo mentor atende em salas diferentes, por isso o DIO Agent funciona em vários harnesses.
-- 🧩 **Skill:** é uma habilidade do agente, descrita em um guia passo a passo. Você não precisa chamar a skill: o agente percebe o que você precisa e usa a certa sozinho.
-
-Esses e outros termos estão no [Glossário](docs/glossary.md).
+This repository extends the DIO Agent (a file-based AI mentor for DIO students) with a defensive vulnerability-analysis specialization. Instead of returning a direct fix, the agent gathers context, evaluates risk (impact, likelihood, severity), explains exploitation conceptually, and guides a safe remediation with validation.
 
 ---
 
-## 🚀 Comece em 3 passos
+## 1. The problem
 
-### 1️⃣ Instale um harness
+Students learning security often receive "copy-paste" fixes without understanding the vulnerability, the real risk, or how to validate the correction. For AppSec work, the missing step is usually not the patch itself, but the reasoning: what is exposed, what can be abused, what is the impact, and how to confirm the mitigation.
 
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
+This project addresses that gap by turning security help into a structured, educational, defensive process.
 
-| Harness | Documentação oficial |
-|---------|----------------------|
-| Google Antigravity (recomendado) | https://antigravity.google/docs |
-| Claude Code | https://code.claude.com/docs |
-| Codex | https://developers.openai.com/codex |
-| OpenCode | https://opencode.ai/docs |
-| Hermes | https://hermes-agent.nousresearch.com/docs |
+## 2. How it was approached
 
-### 2️⃣ Baixe o DIO Agent e abra no harness
+Three principles guided the implementation:
 
-Baixe este repositório do jeito mais simples para você:
+1. **Context before action.** The agent must understand the artifact, environment, exposure, and sensitive data before recommending commands or changes.
+2. **Risk-based reasoning.** Findings are reported with Impact, Likelihood, and Severity, tied to the CIA triad (Confidentiality, Integrity, Availability).
+3. **Defensive and educational scope.** The agent explains exploitation only at a conceptual/lab level and refuses real-world unauthorized attack assistance. The goal is learning and remediation.
 
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
-- **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
+## 3. The solution
 
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
+A new `vulnerability-analysis` skill, backed by a security knowledge base and persona/agent rules, plus a vulnerable lab example to validate behavior.
 
-### 3️⃣ Converse
+- **Skill (`skills/vulnerability-analysis/`):** a step-by-step defensive workflow (context -> finding -> conceptual risk -> risk rating -> remediation -> validation).
+- **Knowledge (`agent/knowledge/security-basics.md`):** core concepts (vulnerability, threat, risk), CIA triad, secure-coding practices, and cautious use of OWASP/MITRE references.
+- **Persona/agent integration:** `agent/persona.md` and `AGENTS.md` instruct the agent when to use the skill and how to behave (mentor, not exploit generator).
+- **Lab example (`examples/vulnerable-app/`):** a vulnerable Flask/SQLite login (`app.py`) and a fixed version (`app_fixed.py`) to test detection, correction, and re-scan.
 
-Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
+### What the agent produces (fixed output format)
 
----
+1. Context understood (or pending questions)
+2. Finding (vulnerability and location)
+3. Conceptual risk explanation
+4. Risk assessment (Impact / Likelihood / Severity table)
+5. Recommended remediation (before/after when code is available)
+6. Validation and prevention steps
 
-## 🧩 As skills do agente
+## 4. Repository contents (created/changed)
 
-| Skill | Para que serve | Experimente pedir |
-|-------|----------------|-------------------|
-| [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
-| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
-| [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
-| [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
-| [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
-| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+**Created**
+- `skills/vulnerability-analysis/SKILL.md` — skill instructions followed by the agent (defensive rules and output format).
+- `skills/vulnerability-analysis/README.md` — human-readable explanation of the skill (Portuguese); [README_EN.md](skills/vulnerability-analysis/README_EN.md) (English).
+- `agent/knowledge/security-basics.md` — security fundamentals: vulnerability, threat, risk, CIA triad, best practices; [security-basics-en.md](agent/knowledge/security-basics-en.md) (English).
+- `examples/vulnerable-app/app.py` — intentionally vulnerable lab app (SQL Injection via string concatenation).
+- `examples/vulnerable-app/app_fixed.py` — fixed version (parameterized query).
+- `examples/vulnerable-app/README.md` — before/after analysis and test scenario (English); [README_PT.md](examples/vulnerable-app/README_PT.md) (Portuguese), [README_ZH.md](examples/vulnerable-app/README_ZH.md) (Chinese).
 
-A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+**Changed**
+- `AGENTS.md` — added security knowledge reference and registered the `vulnerability-analysis` skill in the skills table.
+- `agent/persona.md` — added AppSec/DevSecOps mentoring posture and defensive limits.
+- `README.md`, `README_PT.md`, `README_ZH.md` — project documentation for this activity.
 
----
+## 5. How to run the agent
 
-## 📝 Modelos de prompt
+1. Install a harness that supports `AGENTS.md` (e.g., OpenCode, Claude Code, Codex, Google Antigravity). See the official docs for the chosen harness.
+2. Open the project folder (the one containing `AGENTS.md`).
+3. The harness loads `AGENTS.md` automatically (Claude Code uses `CLAUDE.md`, which points to it).
+4. Chat naturally. To trigger the security specialization, use a prompt like:
 
-Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
-
-**🗺️ Plano de estudos**
-
-```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
-```
-
-**🔓 Destravar desafio**
-
-```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
-Me ajuda a destravar sem dar a resposta pronta.
+```text
+Act as an AppSec specialist. Analyze examples/vulnerable-app/app.py, find the vulnerability,
+explain the exploitation conceptually, cite the relevant MITRE ATT&CK technique, and rewrite the code securely.
+Then re-scan examples/vulnerable-app/app_fixed.py and confirm the SQL Injection was mitigated.
 ```
 
-**💡 Explicar conceito**
+Infrastructure/context test (the agent should ask context questions before suggesting commands):
 
-```
-Me explica o conceito de [ex: API, laço de repetição, herança].
-- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
-```
-
-**🧭 Caminho AI Builder**
-
-```
-Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
+```text
+I have an Ubuntu lab server exposed to the internet. What should I review first from a security perspective?
 ```
 
----
+## 6. Evidence
 
-## 🔄 Mantenha o DIO Agent atualizado
+### 6.1 Vulnerable code (lab): `examples/vulnerable-app/app.py`
 
-O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
-
----
-
-## 🗂️ Estrutura do repositório
-
+```python
+# VULNERABLE: direct concatenation of user input into SQL query
+query = (
+    "SELECT id, username FROM users "
+    "WHERE username = '" + username + "' AND password = '" + password + "'"
+)
+...
+cur.execute(query)  # query was built with untrusted data
 ```
-dio-agent/
-├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
-├── CLAUDE.md                Atalho para o Claude Code
+
+**Finding:** SQL Injection in `/login` (user-controlled input concatenated into SQL).  
+**Conceptual risk:** in an exposed lab scenario, manipulated input could alter query logic, leading to authentication bypass or unauthorized data access (no real-world exploit payload provided).  
+**Relevant mapping (when applicable):** OWASP Injection category (A03: Injection) / CWE-89 (SQL Injection). MITRE ATT&CK **T1190 - Exploit Public-Facing Application** (relevant when the vulnerable app is exposed).
+
+| Dimension | Level | Rationale |
+|---|---|---|
+| Impact | High | Potential unauthorized access/data exposure or data manipulation (CIA: Confidentiality/Integrity). |
+| Likelihood | Medium/High | High when exposed and no controls; exploitation is straightforward when input is concatenated into SQL. |
+| Severity | High | High impact combined with medium/high likelihood in an exposed service. |
+
+### 6.2 Fix (parameterized query): `examples/vulnerable-app/app_fixed.py`
+
+```python
+# SAFE: parameterized query separates SQL code from data
+query = "SELECT id, username FROM users WHERE username = ? AND password = ?"
+...
+cur.execute(query, (username, password))  # data passed as parameters
+```
+
+### 6.3 Before / after representation and validation
+
+Unified diff between the two code files (`diff -u examples/vulnerable-app/app.py examples/vulnerable-app/app_fixed.py`):
+
+```diff
+-    # VULNERABLE: direct concatenation of untrusted user input into the SQL query
+-    query = (
+-        "SELECT id, username FROM users "
+-        "WHERE username = '" + username + "' AND password = '" + password + "'"
+-    )
++    # SAFE: parameterized query (placeholders) separates SQL code from data
++    query = "SELECT id, username FROM users WHERE username = ? AND password = ?"
+ 
+     conn = get_db()
+     cur = conn.cursor()
+-    cur.execute(query)  # the query was already built from untrusted data
++    cur.execute(query, (username, password))  # data passed as bound parameters
+```
+
+Validation command and result:
+
+```text
+$ python -m py_compile examples/vulnerable-app/app.py examples/vulnerable-app/app_fixed.py
+PY_COMPILE_OK
+```
+
+Result: the vulnerable concatenation pattern exists only in `app.py`; `app_fixed.py` uses placeholders and bound parameters, mitigating SQL Injection at this point.
+
+### 6.4 Expected context-first behavior (Ubuntu lab server scenario)
+
+Before suggesting commands, the agent should ask (one at a time), for example:
+- Is this server lab-only or does it hold real data/users? What is the criticality?
+- Which services/ports are exposed to the internet?
+- How is remote access configured (SSH keys/password, VPN, MFA, firewall rules)?
+- Is the system patched? Are there backups and logs/monitoring?
+- What is the goal (quick hardening checklist, incident diagnosis, or production preparation)?
+
+This prevents unsafe, generic command recommendations outside context.
+
+## 7. Project structure
+
+```text
+.
+├── README.md
+├── README_PT.md
+├── README_ZH.md
+├── AGENTS.md
+├── CLAUDE.md
 ├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+│   ├── persona.md
+│   └── knowledge/
+│       ├── dio-platform.md
+│       ├── learning-experiences.md
+│       ├── security-basics.md
+│       └── security-basics-en.md
+├── skills/
+│   ├── vulnerability-analysis/
+│   │   ├── SKILL.md
+│   │   ├── README.md
+│   │   └── README_EN.md
+│   ├── ai-builder-path/
+│   ├── explain-concept/
+│   ├── portfolio-review/
+│   ├── study-plan/
+│   ├── unblock-challenge/
+│   └── web-search/
+├── examples/
+│   └── vulnerable-app/
+│       ├── app.py
+│       ├── app_fixed.py
+│       ├── README.md
+│       ├── README_PT.md
+│       └── README_ZH.md
 └── docs/
-    ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
+    ├── glossary.md
+    └── youcom-mcp.md
 ```
 
----
+## 8. Security and ethical limits
 
-## 🤝 Contribua
+- Defensive/educational use only. No assistance for unauthorized access, exploitation of real systems, malware, or evasion.
+- Exploitation is explained conceptually and in lab context.
+- The agent must ask for context before prescribing infrastructure commands.
+- The lab example is for local use only; do not expose it to the internet. The example focuses on SQL Injection; production authentication also requires password hashing (e.g., bcrypt/argon2) and additional controls.
 
-Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um pull request.
+## 9. How to evolve next
 
----
+- Add a `security-testing` skill (SAST/DAST/checklist workflow) for pre-merge review.
+- Add a `cybersecurity-study-plan` skill that builds a DIO-based learning path.
+- Test the same skill against other scenarios (misconfiguration, secrets exposure, insecure API auth).
+- Integrate the analysis format into a DevSecOps review flow (PR checklist/CI gate).
 
-## 💬 Sobre este projeto
+## 10. Credits
 
-O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
-
-Bons estudos, e vem com a gente. 🚀
+- Base agent: DIO Agent (DIO learning mentor structure and skills).
+- Specialization implemented as part of a DIO learning activity on agent evolution for AppSec.
